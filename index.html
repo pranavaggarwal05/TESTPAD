@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuizBlitz — Test Your Knowledge</title>
+
+  <!-- Google Fonts: Orbitron (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       BACKGROUND: Decorative animated grid lines
+  ============================================== -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- =============================================
+       MAIN APP WRAPPER
+  ============================================== -->
+  <div class="app-wrapper">
+
+    <!-- ---- HEADER ---- -->
+    <header class="app-header">
+      <div class="logo">⚡ QuizBlitz</div>
+      <!-- Score badge shown during quiz -->
+      <div class="score-badge" id="scoreBadge">Score: <span id="liveScore">0</span></div>
+    </header>
+
+    <!-- ============================================================
+         SCREEN 1: START SCREEN — shown before quiz begins
+    ============================================================ -->
+    <section class="screen" id="startScreen">
+      <div class="start-card">
+        <div class="start-icon">🧠</div>
+        <h1 class="start-title">Are You Ready?</h1>
+        <p class="start-subtitle">
+          10 questions · 15 seconds each · Beat the clock!
+        </p>
+        <ul class="rules-list">
+          <li>⏱ Timer resets for every question</li>
+          <li>✅ Correct answer shown if time runs out</li>
+          <li>🔀 Questions are shuffled each round</li>
+        </ul>
+        <button class="btn btn-start" id="startBtn">START QUIZ</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2: QUIZ SCREEN — shown during the quiz
+    ============================================================ -->
+    <section class="screen hidden" id="quizScreen">
+
+      <!-- Top meta bar: question counter + timer -->
+      <div class="quiz-meta">
+        <span class="question-counter" id="questionCounter">Question 1 / 10</span>
+
+        <!-- Countdown timer circle -->
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 52 52">
+            <!-- Background circle -->
+            <circle class="timer-ring__bg" cx="26" cy="26" r="22"/>
+            <!-- Animated progress circle -->
+            <circle class="timer-ring__progress" id="timerRing" cx="26" cy="26" r="22"/>
+          </svg>
+          <span class="timer-number" id="timerNumber">15</span>
+        </div>
+      </div>
+
+      <!-- Progress bar below meta -->
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Question card -->
+      <div class="question-card">
+        <p class="question-label">QUESTION</p>
+        <h2 class="question-text" id="questionText">Loading question...</h2>
+      </div>
+
+      <!-- Answer options grid -->
+      <div class="options-grid" id="optionsGrid">
+        <!-- Options injected by JS -->
+      </div>
+
+      <!-- Next button (appears after selection or timeout) -->
+      <div class="next-wrap">
+        <button class="btn btn-next hidden" id="nextBtn">
+          NEXT →
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3: RESULT SCREEN — shown after quiz ends
+    ============================================================ -->
+    <section class="screen hidden" id="resultScreen">
+      <div class="result-card">
+
+        <!-- Big animated emoji based on score -->
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+
+        <h2 class="result-title" id="resultTitle">Incredible!</h2>
+        <p class="result-message" id="resultMessage">You aced it!</p>
+
+        <!-- Score display -->
+        <div class="score-display">
+          <span class="score-num" id="finalScore">0</span>
+          <span class="score-denom" id="finalTotal"> / 10</span>
+        </div>
+
+        <!-- Star rating row -->
+        <div class="stars" id="starsRow"></div>
+
+        <!-- Stat pills -->
+        <div class="stat-row">
+          <div class="stat-pill">
+            <span class="stat-value" id="statCorrect">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="statWrong">0</span>
+            <span class="stat-label">Wrong</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="statSkipped">0</span>
+            <span class="stat-label">Skipped</span>
+          </div>
+        </div>
+
+        <button class="btn btn-restart" id="restartBtn">🔄 RESTART QUIZ</button>
+      </div>
+    </section>
+
+  </div><!-- /app-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
